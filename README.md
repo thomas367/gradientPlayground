@@ -43,20 +43,20 @@ radial, and conic gradients, and instantly generate ready-to-use CSS.
 
 ## Tech Stack
 
-| Technology | Purpose |
-| --- | --- |
-| React | Component-based user interface |
-| TypeScript | Static typing and type-safe data models |
-| MobX | Reactive state management |
-| styled-components | Component-level styling |
-| Vite | Development server and build tooling |
-| Jest | Automated testing |
-| React Testing Library | Component testing |
-| Lucide React | Icons |
-| React Color | Interactive color picker |
-| React Toastify | Notifications |
-| ESLint | Static code analysis |
-| Prettier | Code formatting |
+| Technology            | Purpose                                 |
+| --------------------- | --------------------------------------- |
+| React                 | Component-based user interface          |
+| TypeScript            | Static typing and type-safe data models |
+| MobX                  | Reactive state management               |
+| styled-components     | Component-level styling                 |
+| Vite                  | Development server and build tooling    |
+| Jest                  | Automated testing                       |
+| React Testing Library | Component testing                       |
+| Lucide React          | Icons                                   |
+| React Color           | Interactive color picker                |
+| React Toastify        | Notifications                           |
+| ESLint                | Static code analysis                    |
+| Prettier              | Code formatting                         |
 
 ## Architecture
 
@@ -142,19 +142,19 @@ Open the local URL displayed in the terminal.
 
 ## Available Scripts
 
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite development server |
-| `npm run build` | Run TypeScript compilation and create a production build |
-| `npm run preview` | Preview the production build locally |
-| `npm run typecheck` | Run the TypeScript compiler |
-| `npm test` | Run all Jest tests |
-| `npm run test:watch` | Run Jest in watch mode |
-| `npm run test:coverage` | Generate a test coverage report |
-| `npm run lint` | Check code for ESLint violations |
-| `npm run lint:fix` | Automatically fix supported ESLint violations |
-| `npm run prettier` | Check code formatting |
-| `npm run prettier:fix` | Automatically format code |
+| Command                 | Description                                              |
+| ----------------------- | -------------------------------------------------------- |
+| `npm run dev`           | Start the Vite development server                        |
+| `npm run build`         | Run TypeScript compilation and create a production build |
+| `npm run preview`       | Preview the production build locally                     |
+| `npm run typecheck`     | Run the TypeScript compiler                              |
+| `npm test`              | Run all Jest tests                                       |
+| `npm run test:watch`    | Run Jest in watch mode                                   |
+| `npm run test:coverage` | Generate a test coverage report                          |
+| `npm run lint`          | Check code for ESLint violations                         |
+| `npm run lint:fix`      | Automatically fix supported ESLint violations            |
+| `npm run prettier`      | Check code formatting                                    |
+| `npm run prettier:fix`  | Automatically format code                                |
 
 ## Testing
 

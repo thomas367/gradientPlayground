@@ -57,6 +57,13 @@ export const DimensionInput = styled.input`
     border-radius: 6px;
     background: var(--color-surface-elevated);
     color: var(--color-text);
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+        appearance: none;
+        margin: 0;
+    }
 
     &:focus-visible {
         outline: 2px solid var(--color-primary);

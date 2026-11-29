@@ -31,7 +31,7 @@ export const GradientLayers = observer(function GradientLayers(): React.JSX.Elem
         toast.info('Reset to default preset', {
             toastId: 'reset-to-default',
         });
-    }
+    };
 
     return (
         <Panel

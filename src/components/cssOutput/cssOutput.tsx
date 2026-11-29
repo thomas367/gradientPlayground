@@ -18,7 +18,7 @@ export const CSSOutput = observer(function CSSOutput(): React.JSX.Element {
             });
         } catch (error) {
             console.error('Failed to copy CSS:', error);
-            toast.error('Failed to copy CSS. Please try again.',{
+            toast.error('Failed to copy CSS. Please try again.', {
                 toastId: 'copy-css-error',
             });
         }

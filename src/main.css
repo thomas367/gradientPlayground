@@ -76,6 +76,7 @@ textarea {
     font-weight: 500;
     line-height: 1.5;
     padding-right: 44px;
+    border-radius: var(--toastify-toast-bd-radius);
 }
 
 .Toastify__toast-icon {

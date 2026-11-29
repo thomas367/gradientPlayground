@@ -25,9 +25,10 @@ export const ColorSample = styled.button`
     }
 `;
 
-export const Popover = styled.div`
+export const Popover = styled.div<{ $placement: 'top' | 'bottom' }>`
     position: absolute;
-    top: calc(100% + 8px);
+    top: ${({ $placement }) => ($placement === 'bottom' ? 'calc(100% + 8px)' : 'auto')};
+    bottom: ${({ $placement }) => ($placement === 'top' ? 'calc(100% + 8px)' : 'auto')};
     left: 0;
     z-index: 1000;
 `;

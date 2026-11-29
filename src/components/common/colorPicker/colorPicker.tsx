@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type React from 'react';
 import { ChromePicker } from 'react-color';
 
@@ -12,12 +12,22 @@ interface ColorPickerProps {
 
 export function ColorPicker({ color, disabled = false, onChange }: ColorPickerProps): React.JSX.Element {
     const [isOpen, setIsOpen] = useState(false);
+    const [placement, setPlacement] = useState<'top' | 'bottom'>('bottom');
     const pickerRef = useRef<HTMLDivElement>(null);
-
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const popoverRef = useRef<HTMLDivElement>(null);
     const isPickerOpen = isOpen && !disabled;
 
     if (disabled && isOpen) setIsOpen(false);
+
+    useLayoutEffect(() => {
+        if (!isPickerOpen || !triggerRef.current || !popoverRef.current) return;
+
+        const spaceBelow = window.innerHeight - triggerRef.current.getBoundingClientRect().bottom;
+        const requiredSpace = popoverRef.current.offsetHeight + 8;
+
+        setPlacement(spaceBelow >= requiredSpace ? 'bottom' : 'top');
+    }, [isPickerOpen]);
 
     useEffect(() => {
         if (!isPickerOpen) return;
@@ -27,6 +37,7 @@ export function ColorPicker({ color, disabled = false, onChange }: ColorPickerPr
                 setIsOpen(false);
             }
         };
+
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key !== 'Escape') return;
             setIsOpen(false);
@@ -54,8 +65,9 @@ export function ColorPicker({ color, disabled = false, onChange }: ColorPickerPr
                 aria-expanded={isPickerOpen}
                 onClick={() => setIsOpen((open) => !open)}
             />
+
             {isPickerOpen && (
-                <Styled.Popover role="dialog" aria-label="Color picker">
+                <Styled.Popover ref={popoverRef} $placement={placement} role="dialog" aria-label="Color picker">
                     <ChromePicker color={color} disableAlpha onChange={({ hex }) => onChange(hex)} />
                 </Styled.Popover>
             )}

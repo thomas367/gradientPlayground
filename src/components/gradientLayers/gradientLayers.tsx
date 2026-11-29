@@ -8,6 +8,7 @@ import { ConicControls } from 'components/gradientLayers/controls/conicControls'
 import { ColorStops } from 'components/gradientLayers/controls/colorStops/colorStops';
 import { gradientStore } from 'stores/gradientStore';
 import { GradientType } from 'types/gradient';
+import { toast } from 'react-toastify';
 
 import * as Styled from './styles';
 
@@ -24,6 +25,13 @@ export const GradientLayers = observer(function GradientLayers(): React.JSX.Elem
         changeLayerType,
         resetToDefault,
     } = gradientStore;
+
+    const handleReset = () => {
+        resetToDefault();
+        toast.info('Reset to default preset', {
+            toastId: 'reset-to-default',
+        });
+    }
 
     return (
         <Panel
@@ -117,7 +125,7 @@ export const GradientLayers = observer(function GradientLayers(): React.JSX.Elem
                 </Styled.NoLayers>
             )}
             <Styled.ResetContainer>
-                <Styled.ResetButton type="button" onClick={() => resetToDefault()}>
+                <Styled.ResetButton type="button" onClick={() => handleReset()}>
                     <RotateCcw size={14} />
                     Reset to default
                 </Styled.ResetButton>

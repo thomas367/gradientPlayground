@@ -19,6 +19,21 @@
     /* Typography */
     --font-heading: Inter, system-ui, sans-serif;
     --font-body: Inter, system-ui, sans-serif;
+
+    /* Toastify */
+    --toastify-color-dark: var(--color-surface-elevated);
+    --toastify-text-color-dark: var(--color-text);
+    --toastify-color-success: var(--color-success);
+    --toastify-color-error: var(--color-error);
+    --toastify-color-info: var(--color-primary);
+
+    --toastify-toast-width: 320px;
+    --toastify-toast-min-height: 56px;
+    --toastify-toast-offset: 16px;
+    --toastify-toast-padding: 14px;
+    --toastify-toast-bd-radius: 8px;
+    --toastify-toast-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    --toastify-font-family: var(--font-body);
 }
 
 html,
@@ -52,4 +67,60 @@ input,
 select,
 textarea {
     font: inherit;
+}
+
+/* Toastify overrides */
+.Toastify__toast {
+    border: 1px solid var(--color-border);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    padding-right: 44px;
+}
+
+.Toastify__toast-icon {
+    width: 18px;
+    margin-inline-end: 10px;
+}
+
+.Toastify__close-button {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    color: var(--color-text-secondary);
+    opacity: 1;
+    transition:
+        background 150ms,
+        color 150ms;
+}
+
+.Toastify__close-button > svg {
+    width: 14px;
+    height: 14px;
+}
+
+.Toastify__close-button:hover {
+    background: #2a3654;
+    color: var(--color-text);
+}
+
+.Toastify__close-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .Toastify__toast-container--bottom-right {
+        width: calc(100% - 24px);
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
 }

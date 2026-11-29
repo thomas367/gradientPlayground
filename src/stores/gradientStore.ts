@@ -14,6 +14,7 @@ import {
 class GradientStore {
     layers: GradientLayer[] = [];
     selectedPresetId: string | null = null;
+    lastSelectedPresetId: string | null = null;
 
     constructor() {
         makeAutoObservable(this);
@@ -32,6 +33,7 @@ class GradientStore {
     selectPreset = (preset: GradientPreset) => {
         this.layers = preset.layers.map(cloneGradient);
         this.selectedPresetId = preset.id;
+        this.lastSelectedPresetId = preset.id;
     };
 
     addLayer = (type: GradientType) => {
@@ -124,6 +126,14 @@ class GradientStore {
 
         Object.assign(stop, properties);
         this.selectedPresetId = null;
+    };
+
+    resetToDefault = () => {
+        this.selectPreset(
+            presets[
+                this.lastSelectedPresetId ? presets.findIndex((preset) => preset.id === this.lastSelectedPresetId) : 0
+            ],
+        );
     };
 
     updateLayer = (id: string, changes: Partial<GradientLayer>) => {

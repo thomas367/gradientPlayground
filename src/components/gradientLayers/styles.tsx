@@ -181,3 +181,45 @@ export const LayerInfo = styled.div`
     gap: 12px;
     min-width: 0;
 `;
+
+export const ResetContainer = styled.div`
+    display: flex;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+`;
+
+export const ResetButton = styled.button`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--color-secondary-border);
+    border-radius: 5px;
+    background: #202b47;
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+        background 150ms,
+        border-color 150ms;
+
+    &:hover {
+        background: #2a3654;
+        border-color: var(--color-primary-hover);
+    }
+
+    &:active {
+        background: #192136;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+`;

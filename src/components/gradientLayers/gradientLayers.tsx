@@ -1,6 +1,6 @@
 import type React from 'react';
 import { observer } from 'mobx-react-lite';
-import { Plus, GripVertical, ArrowUp, ArrowDown, Eye, EyeOff, Copy, Layers, Trash2 } from 'lucide-react';
+import { Plus, GripVertical, ArrowUp, ArrowDown, Eye, EyeOff, Copy, Layers, Trash2, RotateCcw } from 'lucide-react';
 import { Panel } from 'components/panel/panel';
 import { LinearControls } from 'components/gradientLayers/controls/linearControls';
 import { RadialControls } from 'components/gradientLayers/controls/radialControls';
@@ -14,8 +14,16 @@ import * as Styled from './styles';
 const gradientTypes: GradientType[] = [GradientType.LINEAR, GradientType.RADIAL, GradientType.CONIC];
 
 export const GradientLayers = observer(function GradientLayers(): React.JSX.Element {
-    const { layers, toggleLayerVisibility, removeLayer, duplicateLayer, moveLayer, addLayer, changeLayerType } =
-        gradientStore;
+    const {
+        layers,
+        toggleLayerVisibility,
+        removeLayer,
+        duplicateLayer,
+        moveLayer,
+        addLayer,
+        changeLayerType,
+        resetToDefault,
+    } = gradientStore;
 
     return (
         <Panel
@@ -108,6 +116,12 @@ export const GradientLayers = observer(function GradientLayers(): React.JSX.Elem
                     <Styled.NoLayerDescription>Add a gradient layer to get started.</Styled.NoLayerDescription>
                 </Styled.NoLayers>
             )}
+            <Styled.ResetContainer>
+                <Styled.ResetButton type="button" onClick={() => resetToDefault()}>
+                    <RotateCcw size={14} />
+                    Reset to default
+                </Styled.ResetButton>
+            </Styled.ResetContainer>
         </Panel>
     );
 });

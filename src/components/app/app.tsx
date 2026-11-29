@@ -1,20 +1,21 @@
 import type React from 'react';
 import { Header } from 'components/header/header';
-import { Layout } from 'components/layout/layout';
 import { LeftSection } from 'components/section/leftSection';
 import { RightSection } from 'components/section/rightSection';
+import { Footer } from 'components/footer/footer';
 import { ToastContainer } from 'react-toastify';
 
 import * as Styled from './styles';
 
 export function App(): React.JSX.Element {
     return (
-        <Layout>
+        <Styled.Wrapper>
             <Header />
             <Styled.Workspace>
                 <LeftSection />
                 <RightSection />
             </Styled.Workspace>
+            <Footer />
             <ToastContainer
                 position="bottom-right"
                 autoClose={3000}
@@ -23,6 +24,6 @@ export function App(): React.JSX.Element {
                 newestOnTop
                 limit={3}
             />
-        </Layout>
+        </Styled.Wrapper>
     );
 }

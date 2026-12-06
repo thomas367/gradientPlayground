@@ -6,7 +6,7 @@ radial, and conic gradients, and instantly generate ready-to-use CSS.
 
 ## Live Demo
 
-[Gradient Playground](https://thomas367.github.io/gradientPlayground/)
+[Gradient Playground](https://thomas367.github.io/gradientPlayground)
 
 ## Features
 
@@ -189,10 +189,3 @@ user account, or external API.
 ## License
 
 Copyright © 2026 Thomas Liakos. All rights reserved.
-
-## Author
-
-**Thomas Liakos**
-
-- [Portfolio](https://thomasliakos.gr/)
-- [GitHub](https://github.com/thomas367)

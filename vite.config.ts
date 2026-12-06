@@ -6,7 +6,7 @@ export default defineConfig(({ command }) => ({
     resolve: {
         tsconfigPaths: true,
     },
-    base: '/gradientPlayground/',
+    base: '/gradientPlayground',
     server: {
         /**
          * TODO: serve dev over HTTPS (e.g. @vitejs/plugin-basic-ssl) for real-device testing via network IP.
